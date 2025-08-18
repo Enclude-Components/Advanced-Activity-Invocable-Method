@@ -52,14 +52,14 @@ private class QueryArchivedActivities_TEST {
     @IsTest
     static void testFilterByOwnerIdOnly() {
         // Create test data
-        List<SObject> testActivities = createTestTasks();
+        SObject[] testActivities = createTestTasks();
         
         // Create filter parameters
         QueryArchivedActivityParams param = new QueryArchivedActivityParams();
         param.ownerId = UserInfo.getUserId();
         
         // Execute test
-        List<SObject> result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
+        SObject[] result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
         
         // Verify results
         Assert.areEqual(3, result.size(), 'Should return 3 activities matching the owner');
@@ -74,14 +74,14 @@ private class QueryArchivedActivities_TEST {
     @IsTest
     static void testFilterByWhoIdOnly() {
         // Create test data
-        List<SObject> testActivities = createTestTasks();
+        SObject[] testActivities = createTestTasks();
         
         // Create filter parameters
         QueryArchivedActivityParams param = new QueryArchivedActivityParams();
         param.whoId = '003000000000001';
         
         // Execute test
-        List<SObject> result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
+        SObject[] result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
         
         // Verify results
         Assert.areEqual(3, result.size(), 'Should return 3 activities matching the who ID');
@@ -96,14 +96,14 @@ private class QueryArchivedActivities_TEST {
     @IsTest
     static void testFilterByWhatIdOnly() {
         // Create test data
-        List<SObject> testActivities = createTestTasks();
+        SObject[] testActivities = createTestTasks();
         
         // Create filter parameters
         QueryArchivedActivityParams param = new QueryArchivedActivityParams();
         param.whatId = '001000000000001';
         
         // Execute test
-        List<SObject> result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
+        SObject[] result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
         
         // Verify results
         Assert.areEqual(2, result.size(), 'Should return 2 activities matching the what ID');
@@ -117,7 +117,7 @@ private class QueryArchivedActivities_TEST {
     @IsTest
     static void testFilterByMultipleCriteria() {
         // Create test data
-        List<SObject> testActivities = createTestTasks();
+        SObject[] testActivities = createTestTasks();
         
         // Create filter parameters with all three criteria
         QueryArchivedActivityParams param = new QueryArchivedActivityParams();
@@ -126,7 +126,7 @@ private class QueryArchivedActivities_TEST {
         param.whatId = '001000000000001';
         
         // Execute test
-        List<SObject> result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
+        SObject[] result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
         
         // Verify results - only the activity with ALL criteria should match
         Assert.areEqual(1, result.size(), 'Should return only 1 activity matching all criteria');
@@ -139,7 +139,7 @@ private class QueryArchivedActivities_TEST {
     @IsTest
     static void testFilterByPartialMultipleCriteria() {
         // Create test data
-        List<SObject> testActivities = createTestTasks();
+        SObject[] testActivities = createTestTasks();
         
         // Create filter parameters with owner and who criteria
         QueryArchivedActivityParams param = new QueryArchivedActivityParams();
@@ -147,7 +147,7 @@ private class QueryArchivedActivities_TEST {
         param.whoId = '003000000000001';
         
         // Execute test
-        List<SObject> result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
+        SObject[] result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
         
         // Verify results - only activities matching BOTH criteria
         Assert.areEqual(2, result.size(), 'Should return 2 activities matching both owner and who');
@@ -161,14 +161,14 @@ private class QueryArchivedActivities_TEST {
     @IsTest
     static void testFilterWithAllBlankParameters() {
         // Create test data
-        List<SObject> testActivities = createTestTasks();
+        SObject[] testActivities = createTestTasks();
         
         // Create filter parameters with all blank values
         QueryArchivedActivityParams param = new QueryArchivedActivityParams();
         // All fields left blank
         
         // Execute test
-        List<SObject> result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
+        SObject[] result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
         
         // Verify results
         Assert.areEqual(0, result.size(), 'Should return empty list when all parameters are blank');
@@ -180,14 +180,14 @@ private class QueryArchivedActivities_TEST {
     @IsTest
     static void testFilterWithEmptyActivityList() {
         // Create empty activity list
-        List<SObject> testActivities = new List<SObject>();
+        SObject[] testActivities = new SObject[]{};
         
         // Create filter parameters
         QueryArchivedActivityParams param = new QueryArchivedActivityParams();
         param.ownerId = UserInfo.getUserId();
         
         // Execute test
-        List<SObject> result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
+        SObject[] result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
         
         // Verify results
         Assert.areEqual(0, result.size(), 'Should return empty list when activity list is empty');
@@ -199,7 +199,7 @@ private class QueryArchivedActivities_TEST {
     @IsTest
     static void testFilterWithNullActivityFields() {
         // Create test data with null lookup fields
-        List<SObject> testActivities = new List<SObject>{
+        SObject[] testActivities = new SObject[]{
             new Task(Subject = 'All Null Fields'),
             new Task(OwnerId = UserInfo.getUserId(), Subject = 'Only Owner Set'),
             new Task(WhoId = '003000000000001', Subject = 'Only Who Set'),
@@ -211,7 +211,7 @@ private class QueryArchivedActivities_TEST {
         param.ownerId = UserInfo.getUserId();
         
         // Execute test
-        List<SObject> result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
+        SObject[] result = QueryArchivedActivityParams.filterActivitiesForParam(testActivities, param);
         
         // Verify results
         Assert.areEqual(1, result.size(), 'Should return only activity with matching owner');
@@ -314,7 +314,7 @@ private class QueryArchivedActivities_TEST {
         
         List<QueryArchivedActivityParams> paramsList = new List<QueryArchivedActivityParams>{param1, param2};
         
-        // Execute test (will query but likely return no results since no archived tasks exist)
+        // Execute test (will query but return no results since no archived tasks exist)
         Test.startTest();
         List<QueryArchivedTasks.Result> results = QueryArchivedTasks.queryTask(paramsList);
         Test.stopTest();
@@ -323,7 +323,7 @@ private class QueryArchivedActivities_TEST {
         Assert.areEqual(2, results.size(), 'Should return one result per parameter set');
         Assert.isNotNull(results[0].tasks, 'First result should contain task list');
         Assert.isNotNull(results[1].tasks, 'Second result should contain task list');
-        // Note: Task lists will likely be empty since no archived tasks exist in test context
+        // Note: Task lists will be empty since no archived tasks exist in test context
     }
     
     // ==========================================================================
@@ -346,7 +346,7 @@ private class QueryArchivedActivities_TEST {
         
         List<QueryArchivedActivityParams> paramsList = new List<QueryArchivedActivityParams>{param1, param2};
         
-        // Execute test (will query but likely return no results since no archived events exist)
+        // Execute test (will query but return no results since no archived events exist)
         Test.startTest();
         List<QueryArchivedEvents.Result> results = QueryArchivedEvents.queryEvent(paramsList);
         Test.stopTest();
@@ -355,6 +355,6 @@ private class QueryArchivedActivities_TEST {
         Assert.areEqual(2, results.size(), 'Should return one result per parameter set');
         Assert.isNotNull(results[0].events, 'First result should contain event list');
         Assert.isNotNull(results[1].events, 'Second result should contain event list');
-        // Note: Event lists will likely be empty since no archived events exist in test context
+        // Note: Event lists will be empty since no archived events exist in test context
     }
 }
