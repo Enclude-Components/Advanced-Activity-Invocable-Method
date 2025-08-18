@@ -1,10 +1,10 @@
-# Advanced-Activity-Invocable-Method
+# Query Archived Activity Invocable Methods
 
-Contains Invocable Method for querying Activity records from flows, including archived records.
+Contains Invocable Method for querying archived Activity records from flows
 
 ## Deploy
 
-<a href="https://github.com/Enclude-Components/Advanced-Activity-Invocable-Method/releases/latest">
+<a href="https://github.com/Enclude-Components/Query-Archived-Activity-Invocable-Methods/releases/latest">
   <img alt="Install Latest Release"
        src="https://img.shields.io/badge/Install%20Latest%20Release-238636?style=for-the-badge&logoColor=white&logo=DocuSign">
 </a>
