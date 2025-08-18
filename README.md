@@ -12,8 +12,8 @@ Contains Invocable Method for querying Activity records from flows, including ar
 ## Contents
 
 - Apex Classes
-    - ContentDocumentDeletionInvocable.cls
-    - ContentDocumentDeletionInvocable_TEST.cls
+    - QueryArchivedTasks.cls
+    - QueryArchivedTasks_TEST.cls
 
 ## Development
 
