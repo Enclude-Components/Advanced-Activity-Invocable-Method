@@ -1,3 +1,10 @@
+/**
+ * @description     InvocableVariable attributes used by QueryArchivedTasks.cls and QueryArchivedEvents.cls
+ *                  Also contains shared utility methods
+ * 
+ * @author          Brandon DeMatteis, Enclude
+ * @since           18/08/2025
+ */
 @SuppressWarnings('PMD.AvoidGlobalModifier')
 global with sharing class QueryArchivedActivityParams {
     @InvocableVariable(label='Assigned To' description='User record assigned to the Activity (OwnerId)')
